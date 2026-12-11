@@ -1,0 +1,22 @@
+{
+  "name": "chatgpt-local-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Permission-controlled local filesystem and terminal tools for ChatGPT via MCP",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "node src/cli.js setup",
+    "start": "node src/cli.js start",
+    "panel": "node src/cli.js panel",
+    "stdio": "node src/stdio.js",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "check": "node --check src/engine.js && node --check src/server.js && node --check src/cli.js && node --check src/stdio.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "5.3.0",
+    "zod": "4.6.7"
+  }
+}

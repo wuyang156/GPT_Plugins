@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Local Bridge · 本机控制台</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div><span class="eyebrow">CHATGPT LOCAL BRIDGE</span><h1>你的电脑，由你授权。</h1><p>文件与终端工具 · 本机权限控制台</p></div><button id="pause" class="danger">紧急暂停</button></header>
+<main>
+  <div id="notice" role="status" aria-live="polite">正在连接本机服务…</div>
+  <section class="overview"><div><span class="label">当前状态</span><strong id="mode-label">—</strong></div><div><span class="label">等待审批</span><strong id="pending-count">0</strong></div><div><span class="label">运行命令</span><strong id="running-count">0</strong></div><div><span class="label">监听地址</span><strong>127.0.0.1</strong></div></section>
+  <div class="columns">
+    <section class="card"><h2>权限设置</h2><p class="muted">设置仅能在这里修改。保存设置会撤销旧审批，并停止正在运行的命令。</p>
+      <form id="policy-form">
+        <label for="mode">权限等级</label><select id="mode"><option value="read_only">01 · 只读：仅查看工作区</option><option value="review">02 · 逐次审批：写入与命令需批准</option><option value="workspace">03 · 工作区：自动编辑，命令需批准</option><option value="full_access">04 · 完全访问：本机文件与命令自动执行</option></select>
+        <p id="mode-description" class="hint"></p>
+        <label for="roots">允许的目录（每行一个绝对路径）</label><textarea id="roots" rows="3" spellcheck="false"></textarea><p class="hint">目录必须已存在；相对文件路径以第一个目录为基准。完全访问模式允许根目录以外的本机文件。</p>
+        <label class="check"><input type="checkbox" id="commands">允许运行系统命令</label>
+        <div class="warning">PowerShell 没有操作系统沙箱。启用后，获准的命令可访问当前 Windows 用户能访问的文件、网络和程序；工作区目录限制只适用于文件工具。</div>
+        <label class="check"><input type="checkbox" id="ack">我理解完全访问／系统命令使用的是我的 Windows 用户权限</label>
+        <label class="check"><input type="checkbox" id="paused">暂停所有文件与命令操作</label>
+        <details><summary>资源限制</summary><label for="timeout">命令最长运行秒数</label><input type="number" id="timeout" min="1" max="3600"><label for="file-limit">单文件大小上限（KiB）</label><input type="number" id="file-limit" min="1" max="4096"><label for="output-limit">命令输出上限（KiB）</label><input type="number" id="output-limit" min="1" max="4096"></details>
+        <button type="submit" class="primary">保存权限设置</button>
+      </form>
+    </section>
+    <div class="stack"><section class="card"><h2>待审批操作</h2><p class="muted">查看完整参数后决定。批准仅授权这一次操作；回到聊天让 GPT 继续执行。10 分钟后过期。</p><div id="approvals"></div></section>
+    <section class="card"><h2>接入 ChatGPT 网页端</h2><ol><li>保持本机服务运行。</li><li>配置官方 Secure MCP Tunnel，指向 <code>src/stdio.js</code>。</li><li>在 ChatGPT 插件中添加自定义 MCP，选择对应 Tunnel。</li><li>聊天时选择插件，先让 GPT 调用 <code>get_status</code>。</li></ol><p class="muted">详细步骤见项目 README.md。账户必须具备自定义 MCP 与 Tunnel 权限；本机地址不能直接填入云端连接。</p><p class="hint">这个控制台不能通过隧道公开。管理凭据与 MCP 凭据相互独立。</p></section></div>
+  </div>
+  <section class="card"><h2>命令任务</h2><div id="jobs"></div></section>
+  <section class="card"><h2>最近活动</h2><p class="muted">审计日志记录操作类型与参数哈希，不保存文件内容或完整命令。待审批参数与任务输出仅保留在当前服务内存。</p><div id="audit"></div></section>
+  <footer>本机文件工具有路径限制；系统命令没有沙箱。文件备份位于 .local/backups。关闭服务即断开访问。</footer>
+</main></body></html>
