@@ -16,10 +16,16 @@
 - 浏览器未记录 JavaScript error。
 - 管理接口的鉴权、跨 Origin、Host 校验，以及管理员批准操作的 HTTP 流程由自动测试覆盖。
 
+## 隧道接入进展
+
+- 官方 tunnel-client v0.0.22 Windows x64 已安装，ZIP 的 SHA-256 与官方发行页一致。
+- Windows 命令路径转义已修复；两个回归测试通过，其中一个调用官方客户端检查带空格的真实可执行文件路径。
+- 已确认用户创建的 Tunnel 关联了 Personal 组织和目标 ChatGPT 工作区。
+- 经用户授权创建只含 Tunnels Read + Use 的 runtime key，并用 Windows DPAPI 加密保存在本机。密钥未输出到聊天或写入命令行参数。
+- `doctor --profile chatgpt-local-bridge --explain` 通过；官方 managed runtime `chat2work` 已启动，状态 `process_running=true`、`healthy=true`、`ready=true`。
+
 ## 未验证的外部步骤
 
-- 未安装或运行官方 tunnel-client；隧道脚本依据官方当前文档编写。
-- 未在用户 Platform 账户创建 Tunnel、关联 ChatGPT 工作区或配置 runtime key。
 - 未在 ChatGPT 网页账户安装自定义 MCP 插件或进行云端到本机的实际调用。
 - 不把本机测试结果视为 ChatGPT 账户接入成功。
 

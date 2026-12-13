@@ -10,6 +10,8 @@
 
 双击 **`start.cmd`**。首次启动自动安装依赖，随后打开权限面板。保持该终端窗口运行；按 Ctrl+C 停止服务。再次打开面板用 **`panel.cmd`**。
 
+如果服务已经运行，再次双击 `start.cmd` 会打开面板并显示 `already running`；按任意键关闭这个重复启动的窗口即可，已有服务会继续运行。启动失败也会保留错误提示，不会直接关闭窗口。启动文件的后缀是 `.cmd`，不是 `.md`。
+
 也可以使用 PowerShell：
 
 ```powershell
@@ -52,6 +54,12 @@ npm run panel
 - 隧道运行凭据是 **Platform runtime API key**，不是 ChatGPT 登录 Cookie；是否具备权限取决于账户。ChatGPT 订阅不能替代这项配置。本插件本身不调用付费模型 API；隧道服务的权限与计费以 Platform 为准。
 
 ### 配置
+
+这台电脑已安装官方 Windows x64 客户端 v0.0.22，位于 `.local\tools\tunnel-client-v0.0.22`；脚本会自动找到它，无需修改 PATH。首次配置可双击 `setup-tunnel.cmd` 输入隧道 ID，再双击 `tunnel.cmd` 启动连接。配置已有同名 profile 时会报错并保留原配置。
+
+本机现已配置 `chat2work` 隧道：运行密钥存于 `.local\tunnel-key.dpapi`，由 Windows DPAPI 绑定当前 Windows 用户加密。`tunnel.cmd` 自动解密到进程环境并启动官方托管后台进程，启动器窗口可以关闭；本机 Bridge 服务仍需运行。重启电脑后先运行 `start.cmd`，再运行 `tunnel.cmd`。密钥只有 Tunnels Read + Use，2027-01-10 到期；页面要求正数月度限额，因此设置为 US$0.01，模型调用权限关闭。密钥到期后需重新创建并保存。
+
+更换密钥时运行 `node scripts/save-tunnel-key.mjs`，打开它打印的本机地址提交新密钥。该页面仅监听回环地址，成功加密保存后自动关闭服务。不要把明文密钥写进脚本或聊天。查看后台状态可运行 `.\.local\tools\tunnel-client-v0.0.22\tunnel-client.exe runtimes status chat2work`。
 
 1. 打开 [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels)，创建或选择一个隧道并关联你的 ChatGPT 工作区。保存 `tunnel_id`。
 2. 从设置页面或 [openai/tunnel-client 最新发行版](https://github.com/openai/tunnel-client/releases/latest) 安装适用于 Windows 的官方 `tunnel-client`。先运行 `tunnel-client help quickstart`，确认本机版本支持这些命令。

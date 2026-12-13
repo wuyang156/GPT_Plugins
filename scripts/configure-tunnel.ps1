@@ -6,9 +6,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $bridgeRoot = Split-Path -Parent $PSScriptRoot
+$bridgeLocalClient = Join-Path $bridgeRoot '.local\tools\tunnel-client-v0.0.22\tunnel-client.exe'
+if ($TunnelClient -eq 'tunnel-client' -and (Test-Path -LiteralPath $bridgeLocalClient)) { $TunnelClient = $bridgeLocalClient }
 $bridgeNode = (Get-Command node -ErrorAction Stop).Source
-$bridgeAdapter = Join-Path $bridgeRoot 'src\stdio.js'
-$bridgeCommand = '"{0}" "{1}"' -f $bridgeNode, $bridgeAdapter
-& $TunnelClient init --sample sample_mcp_stdio_local --profile chatgpt-local-bridge --tunnel-id $TunnelId --mcp-command $bridgeCommand
+$bridgeConfigure = Join-Path $PSScriptRoot 'configure-tunnel.mjs'
+& $bridgeNode $bridgeConfigure $TunnelClient $TunnelId
 if ($LASTEXITCODE -ne 0) { throw 'Tunnel initialization failed. Check tunnel-client help quickstart.' }
 Write-Host 'Profile created. Run scripts\run-tunnel.ps1 to enter the runtime key locally and start the tunnel.'

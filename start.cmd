@@ -15,4 +15,9 @@ if not exist "node_modules\@modelcontextprotocol\sdk\package.json" (
   )
 )
 node src\cli.js start --open
-if errorlevel 1 pause
+set "bridge_exit_code=%errorlevel%"
+echo.
+if not "%bridge_exit_code%"=="0" echo Startup failed. See the error above.
+echo Press any key to close this launcher window.
+pause >nul
+exit /b %bridge_exit_code%
